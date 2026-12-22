@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Drink">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="52%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0264C7"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <clipPath id="dropClip">
+      <path d="M256 104C256 104 146 232 146 312C146 373 195 422 256 422C317 422 366 373 366 312C366 232 256 104 256 104Z"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <ellipse cx="256" cy="402" rx="126" ry="28" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="6"/>
+  <path d="M256 104C256 104 146 232 146 312C146 373 195 422 256 422C317 422 366 373 366 312C366 232 256 104 256 104Z" fill="url(#drop)"/>
+  <g clip-path="url(#dropClip)">
+    <path d="M120 306Q190 278 256 306T392 306V440H120Z" fill="#38BDF8" fill-opacity="0.35"/>
+    <path d="M120 326Q190 352 256 326T392 326V440H120Z" fill="#0EA5E9" fill-opacity="0.28"/>
+  </g>
+  <ellipse cx="198" cy="296" rx="15" ry="44" transform="rotate(-14 198 296)" fill="#FFFFFF" fill-opacity="0.7"/>
+</svg>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <title>Drink — 每日喝水紀錄</title>
+  <meta name="description" content="專為 iPhone 設計的每日喝水與飲品紀錄 PWA，快速新增常用水量、紀錄咖啡/奶茶/檸檬茶，並依體重建議每日目標。" />
+
+  <!-- PWA & iPhone Home Screen Meta -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#F2F7FB" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0A1120" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Drink" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Dismissible iOS Safari Install Hint -->
+    <div id="install-banner" class="install-banner hidden" role="status">
+      <img src="./icons/apple-touch-icon.png" alt="Drink" class="install-banner-icon" />
+      <div class="install-banner-text">
+        <strong>加入 iPhone 主畫面</strong>
+        <span>點擊 Safari 下方分享按鈕，選擇「加入主畫面」即可像 App 一樣使用</span>
+      </div>
+      <button id="dismiss-install-banner" class="icon-btn subtle" aria-label="關閉提示"></button>
+    </div>
+
+    <!-- Main Dynamic View -->
+    <main id="app-main" class="app-main" aria-live="polite"></main>
+
+    <!-- Bottom Glass Tab Bar -->
+    <nav class="tab-bar" aria-label="主要導覽">
+      <button class="tab-btn active" data-tab="today" type="button">
+        <span class="tab-icon" data-icon="today"></span>
+        <span class="tab-label">今日</span>
+      </button>
+      <button class="tab-btn" data-tab="stats" type="button">
+        <span class="tab-icon" data-icon="stats"></span>
+        <span class="tab-label">統計</span>
+      </button>
+      <button class="tab-btn" data-tab="settings" type="button">
+        <span class="tab-icon" data-icon="settings"></span>
+        <span class="tab-label">目標</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Undo / Feedback Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="assertive">
+    <span id="toast-message" class="toast-message"></span>
+    <button id="toast-action" class="toast-action hidden" type="button"></button>
+  </div>
+
+  <!-- Modal / Bottom Sheet Container -->
+  <div id="sheet-backdrop" class="sheet-backdrop hidden" aria-hidden="true">
+    <div id="sheet-panel" class="sheet-panel" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div id="sheet-content"></div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for JSON import -->
+  <input id="import-file-input" type="file" accept="application/json,.json" hidden />
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
